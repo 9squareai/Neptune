@@ -1,0 +1,675 @@
+/* --- Neptune Premium Design System (Compact Mode) --- */
+:root {
+    /* Brand Colors */
+    --brand-primary: #1A2AFF;
+    /* Deep Space Blue */
+    --brand-glow: #00F0FF;
+    /* Neon Aqua Accent */
+    --brand-violet: #7B2CBF;
+    /* Deep Violet for gradients */
+
+    /* Backgrounds */
+    --bg-deep: #050505;
+    /* Almost Black */
+    --bg-gradient: radial-gradient(circle at 10% 20%, #1a1a2e 0%, #000000 80%);
+    --bg-glass: rgba(20, 20, 25, 0.7);
+    --bg-sidebar: rgba(10, 10, 12, 0.6);
+    /* Translucent sidebar */
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-tertiary: rgba(255, 255, 255, 0.4);
+
+    /* Spacing & Layout */
+    --sidebar-width: 260px;
+    /* Back to compact width */
+    --top-bar-height: 56px;
+    /* Standard compact header */
+    --radius-lg: 16px;
+    /* Tighter curves */
+    --radius-md: 12px;
+    --radius-sm: 6px;
+
+    /* Effects */
+    --glass-blur: blur(25px);
+    --shadow-luxury: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --glow-text: 0 0 20px rgba(0, 240, 255, 0.3);
+
+    /* Input */
+    --input-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    /* Deep Space Gradient Background */
+    background: var(--bg-deep);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    /* Parallax-like fix */
+    background-size: cover;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+#root,
+.app-layout {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* --- Layout --- */
+.app-layout {
+    display: flex;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--sidebar-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0.75rem;
+    /* Compact padding */
+    flex-shrink: 0;
+    font-size: 0.875rem;
+}
+
+.main-content {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #1A1A1A;
+    background: #1A1A1A;
+    overflow: hidden;
+    /* Critical: This prevents the bar from scrolling away */
+}
+
+/* --- Top Bar Premium --- */
+.top-bar {
+    height: var(--top-bar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    width: 100%;
+    flex-shrink: 0;
+    z-index: 50;
+    background: rgba(10, 10, 15, 0.4);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    box-sizing: border-box;
+    /* Fix: Ensure padding is included in width */
+}
+
+.icon-btn-premium {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    width: 32px;
+    /* Smaller buttons */
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-btn-premium:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--brand-glow);
+    border-color: rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ... (Model Selector stuff unchanged) ... */
+
+/* ... */
+
+.input-form {
+    position: relative;
+    max-width: 768px;
+    margin: 0 auto;
+    background-color: var(--input-bg);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.model-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: background 0.2s, color 0.2s;
+}
+
+.model-selector:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.top-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-btn-ghost {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    /* Removed padding/border box look */
+}
+
+.icon-btn-ghost:hover {
+    color: var(--text-primary);
+    background-color: transparent;
+    /* No box on hover */
+}
+
+/* --- Sidebar Premium --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(30px);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    /* Reduced margin */
+}
+
+/* --- Sidebar Buttons (Glass + Round) --- */
+.new-chat-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+    /* Compact */
+    border-radius: 12px;
+    /* Premium rounded */
+    background: linear-gradient(135deg, rgba(26, 42, 255, 0.2), rgba(0, 240, 255, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.new-chat-btn:hover {
+    background: linear-gradient(135deg, rgba(26, 42, 255, 0.3), rgba(0, 240, 255, 0.2));
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(26, 42, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Sidebar Nav Items (Cards) */
+/* Sidebar Nav Items (Premium Glass Cards) */
+.nav-item {
+    width: 100%;
+    /* Default state: Subtle Glass */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    /* Card spacing */
+    border-radius: 12px;
+    /* Smooth rounding */
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Premium ease */
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    /* Subtle lift */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-item.active {
+    /* Active State: Matching New Chat Button Gradient */
+    background: linear-gradient(135deg, rgba(26, 42, 255, 0.4), rgba(0, 240, 255, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(26, 42, 255, 0.3);
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+/* Chat Item Wrapper (Layout Context) */
+.chat-item-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+/* Adjust .nav-item margin since wrapper handles it */
+.chat-item-wrapper .nav-item {
+    margin-bottom: 0;
+}
+
+/* Menu Trigger (Three Dots) */
+.menu-trigger {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    opacity: 0;
+    /* Hidden by default */
+    transition: all 0.2s ease;
+    z-index: 20;
+    padding: 0.25rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-item-wrapper:hover .menu-trigger,
+.menu-trigger.visible {
+    opacity: 1;
+    /* Show on hover or if menu open */
+}
+
+.menu-trigger:hover {
+    color: white;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Floating Menu (Borderless Glass Popover) */
+.floating-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 0.5rem;
+    width: 140px;
+    background: rgba(20, 20, 25, 0.95);
+    /* Very dark glass */
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    /* Deep shadow for "float" */
+    overflow: hidden;
+    z-index: 50;
+    padding: 0.5rem;
+    animation: fadeSlideUp 0.2s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Extremely subtle border */
+}
+
+.menu-item {
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.menu-item.delete {
+    color: #ff4d4d;
+}
+
+.menu-item.delete:hover {
+    background: rgba(255, 77, 77, 0.1);
+}
+
+/* User Profile (Hidden per request but style stays just in case) */
+.user-profile-btn {
+    display: none;
+}
+
+/* --- Chat Area Premium (Compact) --- */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding-top: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 0;
+    /* Less padding */
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+        /* Subtler move */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-message {
+    animation: fadeSlideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Message Row */
+.message-row {
+    padding: 1rem 1.5rem;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat Group (Flex Container for Avatar + Message) */
+.chat-message-group {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Avatar Styling */
+.avatar-container {
+    flex-shrink: 0;
+    margin-top: 5px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Critical for cropping */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+    position: relative;
+    background: black;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Clean image provided, no crop needed */
+    display: block;
+}
+
+.avatar-planet {
+    /* These styles are now handled by .avatar-container and .avatar-img */
+    /* width: 32px; */
+    /* height: 32px; */
+    /* border-radius: 50%; */
+    /* background: linear-gradient(135deg, #2563eb, #22d3ee); */
+    /* Blue to Cyan */
+    /* box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); */
+    /* display: flex; */
+    /* align-items: center; */
+    /* justify-content: center; */
+    /* border: 1px solid rgba(255, 255, 255, 0.2); */
+}
+
+.avatar-dot {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+}
+
+/* Message Content Wrapper */
+.message-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    flex: 1;
+    /* Take remaining space */
+}
+
+/* User alignment overrides */
+.message-content-wrapper.user {
+    align-items: flex-end;
+    margin-left: auto;
+    /* Push to right */
+}
+
+.message-content-wrapper.simba {
+    align-items: flex-start;
+}
+
+/* Labels */
+.message-label {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.25rem;
+    margin-left: 0.25rem;
+    font-weight: 500;
+}
+
+/* Premium Message Bubbles (Gemini-Neon Hybrid) */
+.message-bubble {
+    font-size: 1rem;
+    line-height: 1.6;
+    position: relative;
+    letter-spacing: 0.01em;
+    width: fit-content;
+    /* Critical Fix */
+}
+
+/* User Bubble: Deep Blue Gradient */
+.message-row.user .message-bubble {
+    background: linear-gradient(135deg, #1A2AFF, #0066FF);
+    color: white;
+    padding: 0.8rem 1.25rem;
+    border-radius: 18px 18px 4px 18px;
+    /* Standard rounded message */
+    box-shadow: 0 4px 15px rgba(26, 42, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Simba/AI Bubble: Glass + Glow */
+.message-row.simba .message-bubble {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    padding: 0.8rem 1.25rem;
+    border-radius: 4px 18px 18px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    width: fit-content;
+    /* Ensure wrap */
+}
+
+.timestamp {
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    margin-top: 0.25rem;
+    text-align: right;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+/* --- Input Area Premium (Compact) --- */
+.input-area-wrapper {
+    padding: 0.5rem 1rem 1rem 1rem;
+    /* Very compact wrapper */
+    background: transparent;
+    max-width: 1000px;
+    /* Match message row width */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.input-form {
+    position: relative;
+    background-color: rgba(20, 20, 25, 0.6);
+    border-radius: 16px;
+    /* Slightly less round for compact feeling */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    /* Very tight input */
+    transition: all 0.3s ease;
+}
+
+/* Focus State Glow */
+.input-form:focus-within {
+    border-color: rgba(26, 42, 255, 0.5);
+    /* Neptune Blue border */
+    box-shadow: 0 0 20px rgba(26, 42, 255, 0.25), 0 4px 20px rgba(0, 0, 0, 0.3);
+    background-color: rgba(20, 20, 25, 0.8);
+}
+
+.chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0;
+    /* Compact typing area */
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    resize: vertical;
+    /* Allow user to resize if they want */
+    max-height: 200px;
+    line-height: 1.4;
+    min-height: 20px;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    margin-top: 0.5rem;
+    letter-spacing: 0.01em;
+}
+
+/* Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+/* --- Free Floating Ghost Buttons --- */
+.btn-ghost-floating {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    /* Subtle hover shape */
+}
+
+.btn-ghost-floating:hover {
+    color: var(--brand-glow);
+    background: rgba(255, 255, 255, 0.05);
+    /* Very subtle hover bg */
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+    /* Tiny glow */
+}
+
+.btn-ghost-floating:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Specific overrides for message actions */
+.message-actions {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.message-row:hover .message-actions {
+    opacity: 1;
+    /* Show only on hover */
+}
